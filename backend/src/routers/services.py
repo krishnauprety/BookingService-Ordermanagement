@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from typing import Optional
 from database import get_session
 
-from auth import get_current_user, get_admin_user
+from auth import get_admin_user
 from models import User, Service
 from schemas import (
     ServiceCreate,
@@ -13,9 +13,7 @@ from schemas import (
     PaginatedServices,
 )
 
-services_router = APIRouter(
-    prefix="/api/services", tags=["services"], dependencies=[Depends(get_current_user)]
-)
+services_router = APIRouter(prefix="/api/services", tags=["services"])
 
 
 @services_router.get("", response_model=PaginatedServices)
@@ -34,12 +32,7 @@ def list_services(
 
     total = session.exec(select(func.count()).select_from(query.subquery())).one()
     items = session.exec(query.offset((page - 1) * page_size).limit(page_size)).all()
-    return PaginatedServices(
-        items=items,
-        total=total,
-        page=page,
-        page_size=page_size,
-    )
+    return PaginatedServices(items=items, total=total, page=page, page_size=page_size)
 
 
 @services_router.get("/{service_id}", response_model=ServiceResponse)

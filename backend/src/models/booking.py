@@ -32,8 +32,8 @@ class Booking(SQLModel, table=True):
     booking_date: datetime
     status: BookingStatus = Field(default=BookingStatus.PENDING, index=True)
     notes: Optional[str] = Field(default=None)
-    created_at: datetime = Field(default_factory=datetime.now(timezone.utc))
-    updated_at: datetime = Field(default_factory=datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     customer: Optional[User] = Relationship(back_populates="bookings")
     service: Optional[Service] = Relationship(back_populates="bookings")

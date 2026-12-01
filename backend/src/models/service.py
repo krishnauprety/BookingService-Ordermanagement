@@ -13,7 +13,7 @@ class Service(SQLModel, table=True):
     price: Decimal = Field(max_digits=10, decimal_places=2, ge=0)
     duration_minutes: int = Field(ge=1)
     is_active: bool = Field(default=True)
-    created_at: datetime = Field(default_factory=datetime.now(timezone.utc))
-    updated_at: datetime = Field(default_factory=datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     bookings: List["Booking"] = Relationship(back_populates="service")

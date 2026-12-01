@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 from typing import Optional
 from models import BookingStatus
@@ -28,6 +28,7 @@ class BookingResponse(BaseModel):
     service: Optional[ServiceResponse] = None
     customer: Optional[UserResponse] = None
 
+    model_config = ConfigDict(from_attributes=True)
 
 class PaginatedBookings(BaseModel):
     items: list[BookingResponse]

@@ -1,17 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlmodel import Session, select, func
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from typing import Optional
 from database import get_session
-from models.booking import Booking, BookingStatus, VALID_TRANSITIONS
+from models import Booking, BookingStatus, VALID_TRANSITIONS
 from models import User
 from schemas import (
     BookingResponse,
     BookingStatusUpdate,
     PaginatedBookings,
+    UserResponse,
 )
 from auth import get_admin_user
-from schemas import UserResponse
 
 admin_router = APIRouter(
     prefix="/api/admin", tags=["admin"], dependencies=[Depends(get_admin_user)]
@@ -86,7 +86,7 @@ def update_booking_status(
         )
 
     booking.status = body.status
-    booking.updated_at = datetime.utcnow()
+    booking.updated_at = datetime.now(timezone.utc)
     session.add(booking)
     session.commit()
     session.refresh(booking)

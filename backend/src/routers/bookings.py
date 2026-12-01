@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlmodel import Session, select, func
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from database import get_session
 from auth import get_current_user
@@ -96,7 +96,7 @@ def cancel_booking(
         )
 
     booking.status = BookingStatus.CANCELLED
-    booking.updated_at = datetime.utcnow()
+    booking.updated_at = datetime.now(timezone.utc)
     session.add(booking)
     session.commit()
     session.refresh(booking)

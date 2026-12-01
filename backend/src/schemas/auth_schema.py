@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, field_validator
 from models import UserRole
 from datetime import datetime
 
@@ -35,3 +35,5 @@ class UserResponse(BaseModel):
     role: UserRole
     is_active: bool
     created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

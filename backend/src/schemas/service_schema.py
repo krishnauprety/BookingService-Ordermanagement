@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from decimal import Decimal
 from datetime import datetime
 from typing import Optional
@@ -30,10 +30,11 @@ class ServiceResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
 
+    model_config = ConfigDict(from_attributes=True)
+
 
 class PaginatedServices(BaseModel):
     items: list[ServiceResponse]
     total: int
     page: int
-    size: int
-    pages: int
+    page_size: int

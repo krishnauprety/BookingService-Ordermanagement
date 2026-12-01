@@ -4,7 +4,8 @@ Script to create an admin user in the database.
 
 import sys
 from sqlmodel import Session, select
-from database import engine, create_db_and_tables
+from database.postgresql_connection import engine
+from database import create_db_and_tables
 from models.user import User, UserRole
 from auth import hash_password
 
