@@ -58,6 +58,10 @@ Swagger docs at `http://localhost:8000/docs`.
 | Admin    | PATCH  | `/api/admin/bookings/{id}/status` |
 | Admin    | GET    | `/api/admin/users`                |
 
+## Database Schema
+
+![ER Diagram](./database_schema/schema.png)
+
 ## Booking Status Flow
 
 ```
