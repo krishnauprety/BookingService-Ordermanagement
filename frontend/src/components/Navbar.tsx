@@ -44,7 +44,7 @@ export default function Navbar() {
           <Link href="/" className="text-base font-semibold text-gray-900 tracking-tight">
             ServiceBook
           </Link>
-          {navLink('/services', 'Services')}
+          {(!loggedIn || role !== 'admin') && navLink('/services', 'Services')}
           {loggedIn && role !== 'admin' && navLink('/bookings', 'My Bookings')}
           {loggedIn && role === 'admin' && navLink('/admin', 'Dashboard')}
           {loggedIn && role === 'admin' && navLink('/admin/services', 'Services')}
